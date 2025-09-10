@@ -1,0 +1,6 @@
+@VDVT.Micro.Gatewey_HostAddress = http://localhost:5107
+
+GET {{VDVT.Micro.Gatewey_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

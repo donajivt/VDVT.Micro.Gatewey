@@ -1,0 +1,328 @@
+{
+    "Routes": [
+        //PRODUCTO
+        {
+            //OBTENER TODOS LOS PRODUCTOS
+            "DownstreamPathTemplate": "/api/Product", //Ruta que el gatewey va a usar
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7103
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Product",
+            "UpstreamHttpMethod": [ "Get" ]
+        },
+        {
+            // OBTENER UN PRODUCTO POR ID Y ELIMINAR UN PRODUCTO POR ID
+            "DownstreamPathTemplate": "/api/Product/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost", //nombre del host
+                    "Port": 7103 //puerto por el cual va a entrar la petición
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Product/{id}", //ruta externa con la que se publiquen
+            "UpstreamHttpMethod": [ "GET", "DELETE" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //INSERTAR Y ACTUALIZAR UN PRODUCTO
+            "DownstreamPathTemplate": "/api/Product",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost", //nombre del servidor
+                    "Port": 7103 //puerto por el cual va a entrar a la petición
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Product", //ruta externa con la que se publicara en gatewey
+            "UpstreamHttpMethod": [ "POST", "PUT" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        //CUPON
+        {
+            //OBTENER UN CUPON POR SU CODIGO
+            "DownstreamPathTemplate": "/api/Coupon/GetByCode/{code}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7161
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Coupon/GetByCode/{code}",
+            "UpstreamHttpMethod": [ "GET" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //OBTENER TODOS LOS CUPONES POR SU CODIGO
+            "DownstreamPathTemplate": "/api/Coupon",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7161
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Coupon",
+            "UpstreamHttpMethod": [ "GET" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //CONSULTAR UN CUPON POR ID Y ELIMINAR UN CUPON POR SU ID
+            "DownstreamPathTemplate": "/api/Coupon/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7161
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Coupon/{id}",
+            "UpstreamHttpMethod": [ "GET", "DELETE" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //INSERTAR Y ACTUALIZAR UN CUPON
+            "DownstreamPathTemplate": "/api/Coupon",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7161
+                }
+            ],
+            "UpstreamPathTemplate": "/api/Coupon",
+            "UpstreamHttpMethod": [ "PUT", "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        //CARRITO DE COMPRAS
+        {
+            //ELIMINAR 
+            "DownstreamPathTemplate": "/api/CartApi/RemoveCart",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7201
+                }
+            ],
+            "UpstreamPathTemplate": "/api/CartApi/RemoveCart",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //OBTENER EL CARRITO 
+            "DownstreamPathTemplate": "/api/CartApi/GetCart/{userId}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7201
+                }
+            ],
+            "UpstreamPathTemplate": "/api/CartApi/GetCart/{userId}",
+            "UpstreamHttpMethod": [ "GET" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //ACTUALIZAR EL CARRITO 
+            "DownstreamPathTemplate": "/api/CartApi/CartUpsert",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7201
+                }
+            ],
+            "UpstreamPathTemplate": "/api/CartApi/CartUpsert",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //ELIMINAR UN CUPON DEL CARRITO 
+            "DownstreamPathTemplate": "/api/CartApi/RemoveCoupon",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7201
+                }
+            ],
+            "UpstreamPathTemplate": "/api/CartApi/RemoveCoupon",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //APLICAR UN CUPON 
+            "DownstreamPathTemplate": "/api/CartApi/ApplyCoupon",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7201
+                }
+            ],
+            "UpstreamPathTemplate": "/api/CartApi/ApplyCoupon",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //EMAIL 
+            "DownstreamPathTemplate": "/api/CartApi/EmailRequest",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7201
+                }
+            ],
+            "UpstreamPathTemplate": "/api/CartApi/EmailRequest",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        // ORDER API
+        {
+            //Obtener Ordenes
+            "DownstreamPathTemplate": "/api/OrderApi/GetOrders/{userId}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/GetOrders/{userId}",
+            "UpstreamHttpMethod": [ "GET" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            // Obtener orden por id del usuario
+            "DownstreamPathTemplate": "/api/OrderApi/GetOrder?userId={id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/GetOrder?userId={id}",
+            "UpstreamHttpMethod": [ "GET" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //OBTENER ORDEN POR ID
+            "DownstreamPathTemplate": "/api/OrderApi/GetOrder/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/GetOrder/{id}",
+            "UpstreamHttpMethod": [ "GET" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            //CREAR ORDEN
+            "DownstreamPathTemplate": "/api/OrderApi/CreateOrder",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/CreateOrder",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            // CREAR SESIÓN EN STRIPE
+            "DownstreamPathTemplate": "/api/OrderApi/CreateStripeSession",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/CreateStripeSession",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            // VALIDAR LA SESIÓN EN STRIPE
+            "DownstreamPathTemplate": "/api/OrderApi/ValidateStripeSession",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/ValidateStripeSession",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        },
+        {
+            // ACTUALIZAR EL STATUS DE LA ORDEN
+            "DownstreamPathTemplate": "/api/OrderApi/UpdateOrderStatus/{orderId}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "localhost",
+                    "Port": 7042
+                }
+            ],
+            "UpstreamPathTemplate": "/api/OrderApi/UpdateOrderStatus/{orderId}",
+            "UpstreamHttpMethod": [ "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer"
+            }
+        }
+    ],
+    "GlobalConfiguration": {
+        "BaseUrl": "https://localhost/7033"
+    }
+}
